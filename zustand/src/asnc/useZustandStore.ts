@@ -11,7 +11,6 @@ interface ZustandStore {
   users: User[];
   loading: boolean;
 
-  fetchUsers: () => Promise<void>;
   addUser: (user: User) => Promise<void>;
   deleteUser: (id: number) => Promise<void>;
   editUser: (updated: User) => Promise<void>;
@@ -21,18 +20,6 @@ const useZustandStore = create<ZustandStore>((set) => ({
   users: [],
   loading: false,
 
-  fetchUsers: async () => {
-    set({ loading: true });
-
-    try {
-      const data = await getUsers();
-      set({ users: data });
-    } catch (error) {
-      console.log(error);
-    } finally {
-      set({ loading: false });
-    }
-  },
 
   addUser: async (user) => {
     try {
